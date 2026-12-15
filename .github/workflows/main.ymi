@@ -19,10 +19,10 @@ jobs:
           distribution: 'temurin'
           java-version: '11'
 
-      - name: Fix JitPack & JCenter
+      - name: Fix Gradle Repositories & Credentials
         run: |
-          sed -i '/credentials/,/}/d' build.gradle settings.gradle app/build.gradle 2>/dev/null || true
-          sed -i 's/jcenter()/mavenCentral()/g' build.gradle settings.gradle app/build.gradle 2>/dev/null || true
+          find . -name "*.gradle" -exec sed -i '/credentials/,/}/d' {} +
+          find . -name "*.gradle" -exec sed -i 's/jcenter()/mavenCentral()/g' {} +
 
       - name: Build Debug APK
         run: |

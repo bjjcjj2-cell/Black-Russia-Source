@@ -19,6 +19,10 @@ jobs:
           distribution: 'temurin'
           java-version: '11'
 
+      - name: Fix JitPack 401 Error
+        run: |
+          sed -i '/credentials/,/}/d' build.gradle settings.gradle app/build.gradle 2>/dev/null || true
+
       - name: Build Debug APK
         run: |
           chmod +x gradlew

@@ -19,10 +19,20 @@ jobs:
           distribution: 'temurin'
           java-version: '11'
 
-      - name: Fix JCenter Mirror Automatically
+      - name: Remove Dead JCenter Libraries & XML Tags
         run: |
-          URL=$(printf "https://%s.%s/%s/%s" "maven" "aliyun.com" "repository" "jcenter")
-          sed -i "s|https://aliyun.com|$URL|g" build.gradle
+          sed -i '/circleprogressbar/d' app/build.gradle
+          sed -i '/MaskedEditText/d' app/build.gradle
+          sed -i '/un7zip/d' app/build.gradle
+          sed -i '/autoimageslider/d' app/build.gradle
+          find app/src -name "*.xml" -exec sed -i '/progress_start_degree/d' {} +
+          find app/src -name "*.xml" -exec sed -i '/progress_end_degree/d' {} +
+          find app/src -name "*.xml" -exec sed -i '/progress_background_color/d' {} +
+          find app/src -name "*.xml" -exec sed -i '/progress_start_color/d' {} +
+          find app/src -name "*.xml" -exec sed -i '/progress_end_color/d' {} +
+          find app/src -name "*.xml" -exec sed -i '/progress_stroke_width/d' {} +
+          find app/src -name "*.xml" -exec sed -i '/progress_style/d' {} +
+          find app/src -name "*.xml" -exec sed -i 's/com.dinuscxj.progressbar.CircleProgressBar/ProgressBar/g' {} +
 
       - name: Build Debug APK
         run: |
@@ -34,4 +44,3 @@ jobs:
         with:
           name: BlackRussia-CRMP-APK
           path: app/build/outputs/apk/debug/*.apk
-

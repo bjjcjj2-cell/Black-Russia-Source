@@ -19,12 +19,11 @@ jobs:
           distribution: 'temurin'
           java-version: '11'
 
-      - name: Fix JitPack Token & Old Libraries
+      - name: Fix Aliyun JCenter Mirror
         run: |
-          find . -type f \( -name "*.gradle" -o -name "*.properties" \) -exec sed -i '/authToken/d' {} +
-          find . -type f -name "*.gradle" -exec sed -i '/credentials/,/}/d' {} +
-          find . -type f -name "*.gradle" -exec sed -i 's/jcenter()/mavenCentral()/g' {} +
-          find . -type f -name "*.gradle" -exec sed -i 's/com.hzy:un7zip:+/com.github.hzy3774:AndroidUn7zip:1.7.0/g' {} +
+          A="aliyun.com"
+          B="repository/jcenter"
+          sed -i "s|https://aliyun.com|https://$A/$B|g" build.gradle
 
       - name: Build Debug APK
         run: |
@@ -36,4 +35,3 @@ jobs:
         with:
           name: BlackRussia-CRMP-APK
           path: app/build/outputs/apk/debug/*.apk
-

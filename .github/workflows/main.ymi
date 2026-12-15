@@ -19,10 +19,12 @@ jobs:
           distribution: 'temurin'
           java-version: '11'
 
-      - name: Fix Gradle Repositories & Credentials
+      - name: Fix JitPack Token & Old Libraries
         run: |
-          find . -name "*.gradle" -exec sed -i '/credentials/,/}/d' {} +
-          find . -name "*.gradle" -exec sed -i 's/jcenter()/mavenCentral()/g' {} +
+          find . -type f \( -name "*.gradle" -o -name "*.properties" \) -exec sed -i '/authToken/d' {} +
+          find . -type f -name "*.gradle" -exec sed -i '/credentials/,/}/d' {} +
+          find . -type f -name "*.gradle" -exec sed -i 's/jcenter()/mavenCentral()/g' {} +
+          find . -type f -name "*.gradle" -exec sed -i 's/com.hzy:un7zip:+/com.github.hzy3774:AndroidUn7zip:1.7.0/g' {} +
 
       - name: Build Debug APK
         run: |
@@ -34,3 +36,4 @@ jobs:
         with:
           name: BlackRussia-CRMP-APK
           path: app/build/outputs/apk/debug/*.apk
+

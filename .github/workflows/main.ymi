@@ -19,14 +19,15 @@ jobs:
           distribution: 'temurin'
           java-version: '11'
 
-      - name: Fix JitPack 401 Error
+      - name: Fix JitPack & JCenter
         run: |
           sed -i '/credentials/,/}/d' build.gradle settings.gradle app/build.gradle 2>/dev/null || true
+          sed -i 's/jcenter()/mavenCentral()/g' build.gradle settings.gradle app/build.gradle 2>/dev/null || true
 
       - name: Build Debug APK
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --max-workers=2
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
